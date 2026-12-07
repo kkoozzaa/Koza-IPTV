@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+    <title>Koza IPTV Pro</title>
+    <script type="text/javascript" src="$WEBAPIS/webapis/webapis.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="qledBackdrop">
+        <div id="streamPlaceholder" class="visible">
+            <div class="pulse-ring"></div>
+            <div id="placeholderTitle">KOZA IPTV PRO</div>
+            <div id="placeholderSub">Yayın hazırlanıyor...</div>
+        </div>
+    </div>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <div id="loaderText">KOZA IPTV BAŞLATILIYOR</div>
+        <div id="debugSubText">Önbellek ve yayın katmanı kontrol ediliyor...</div>
+    </div>
+
+    <div id="globalUI" class="show">
+        <div id="topRightBar">
+            <div id="syncBadge" class="hidden">Liste güncelleniyor...</div>
+            <div id="clock">00:00</div>
+        </div>
+
+        <div id="leftMenu" class="dock-right">
+            <div id="sourceHeader">
+                <span id="prevSource" class="src-side">Önceki: -</span>
+                <div id="currentSource" class="src-main">KAYNAK 1</div>
+                <span id="nextSource" class="src-side">Sonraki: -</span>
+            </div>
+
+            <div id="categoryBar">
+                <span class="cat-label">KATEGORİ:</span>
+                <span id="currentCat" class="cat-main">TÜMÜ</span>
+                <span id="catCounter" class="cat-counter">1/1</span>
+            </div>
+
+            <div id="menuHints">
+                <span><b>[◀▶]</b> Kategori</span>
+                <span><b>[KIRMIZI]</b> Kaynak</span>
+                <span><b>[CH±/OK]</b> Kanal</span>
+            </div>
+
+            <div id="channelContainer">
+                <div id="channelList"></div>
+            </div>
+
+            <div id="menuFooter">
+                <span id="channelCountInfo">0 Kanal</span>
+                <span id="openSettingsHint">Ayarlar: <b>[YEŞİL]</b></span>
+            </div>
+        </div>
+
+        <div id="infoBanner">
+            <div id="infoNumber">1</div>
+            <div id="infoLogoWrap">
+                <img id="infoLogo" src="" alt="" style="display:none;">
+                <div id="infoLogoFallback">TV</div>
+            </div>
+            <div id="infoText">
+                <div class="info-title-row">
+                    <h2 id="infoName">Kanal Adı</h2>
+                    <span id="sourceBadge" class="badge">KAYNAK 1</span>
+                    <span id="favBadge" class="badge fav" style="display:none;">FAVORİ</span>
+                </div>
+                <p id="infoDesc">Kaynak ve Kategori Bilgisi</p>
+            </div>
+        </div>
+
+        <div id="settingsModal" class="modal">
+            <div id="settingsBox" class="modal-content settings-box">
+                <div class="modal-header">
+                    <h1>KOZA IPTV AYARLAR</h1>
+                    <span class="modal-sub"><b>[▲▼]</b> Seç &nbsp;|&nbsp; <b>[◀▶ / OK]</b> Değiştir &nbsp;|&nbsp; <b>[GERİ]</b> Kapat</span>
+                </div>
+                <div id="settingsList"></div>
+
+                <div id="addSourceForm" class="add-source-panel" style="display:none;">
+                    <div class="form-title">YENİ M3U KAYNAK EKLE</div>
+                    <div class="form-row">
+                        <label for="newSourceName">Kaynak Adı:</label>
+                        <input id="newSourceName" type="text" placeholder="Örn: Kaynak 7 • Spor">
+                    </div>
+                    <div class="form-row">
+                        <label for="newSourceUrl">M3U / M3U8 Linki:</label>
+                        <input id="newSourceUrl" type="text" placeholder="http://... veya https://...">
+                    </div>
+                    <div class="form-actions">
+                        <button id="saveSourceBtn" type="button" onclick="saveNewSourceFromForm()">Kaydet ve Yükle</button>
+                        <button id="cancelSourceBtn" type="button" onclick="toggleAddSourceForm(false)">Vazgeç</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="statusLog">Sistem hazır • Bekleniyor...</div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
